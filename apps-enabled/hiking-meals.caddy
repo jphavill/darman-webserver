@@ -1,0 +1,8 @@
+redir /hiking-meals /hiking-meals/ 308
+
+handle_path /hiking-meals/* {
+    reverse_proxy 100.77.232.83:8005 {
+        header_up X-Forwarded-Prefix /hiking-meals
+        header_down Location "^(?:https?://[^/]+)?(/api(?:/.*)?)$" "/hiking-meals${1}"
+    }
+}
