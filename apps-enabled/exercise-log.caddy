@@ -1,0 +1,7 @@
+redir /exercise-log /exercise-log/ 308
+
+handle_path /exercise-log/* {
+    reverse_proxy 100.77.232.83:8003 {
+        header_up X-Forwarded-Prefix /exercise-log
+    }
+}
