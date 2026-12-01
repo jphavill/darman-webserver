@@ -2,8 +2,8 @@
     auto_https off
 }
 
-{$ROOT_DOMAIN} {
-    redir https://{$WWW_DOMAIN}{uri} 300
+http://{$ROOT_DOMAIN} {
+    redir https://{$WWW_DOMAIN}{uri} 308
 }
 
 http://{$WWW_DOMAIN} {
