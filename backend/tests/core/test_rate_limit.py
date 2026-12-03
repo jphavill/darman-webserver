@@ -1,8 +1,7 @@
 import pytest
-from fastapi import Request
-
 from core import rate_limit
 from core.errors import TooManyRequestsAppError
+from fastapi import Request
 
 
 def _build_request(

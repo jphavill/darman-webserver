@@ -148,7 +148,7 @@ _test-frontend:
 test:
 	@case "$(SERVICE)" in \
 		all) \
-			$(MAKE) _test-backend BACKEND_MODE=$(BACKEND_MODE); \
+			$(MAKE) _test-backend BACKEND_MODE=$(BACKEND_MODE) && \
 			$(MAKE) _test-frontend FRONTEND_MODE=$(FRONTEND_MODE); \
 			;; \
 		backend) \
@@ -163,5 +163,61 @@ test:
 			;; \
 	esac
 
-deploy:
-	bash scripts/deploy-prod.sh
+deploy: deploy-prod
+
+# Mobile development host
+APPCTL ?= $(HOME)/homelab-platform/appctl
+.PHONY: deploy-dev
+deploy-dev:
+	"$(APPCTL)" deploy darman-webserver --env dev --ref "$(or $(REF),HEAD)"
+.PHONY: live-dev
+live-dev:
+	"$(APPCTL)" live darman-webserver --env dev --ref "$(or $(REF),HEAD)"
+.PHONY: sync-dev
+sync-dev:
+	"$(APPCTL)" sync darman-webserver --env dev --ref "$(or $(REF),HEAD)"
+.PHONY: logs-dev
+logs-dev:
+	"$(APPCTL)" logs darman-webserver --env dev --ref "$(or $(REF),HEAD)"
+.PHONY: status-dev
+status-dev:
+	"$(APPCTL)" status darman-webserver --env dev --ref "$(or $(REF),HEAD)"
+.PHONY: rollback-dev
+rollback-dev:
+	"$(APPCTL)" rollback darman-webserver --env dev --ref "$(or $(REF),HEAD)"
+.PHONY: deploy-prod
+deploy-prod:
+	"$(APPCTL)" deploy darman-webserver --env prod --ref "$(or $(REF),HEAD)"
+.PHONY: status-prod
+status-prod:
+	"$(APPCTL)" status darman-webserver --env prod --ref "$(or $(REF),HEAD)"
+.PHONY: logs-prod
+logs-prod:
+	"$(APPCTL)" logs darman-webserver --env prod --ref "$(or $(REF),HEAD)"
+.PHONY: backup-prod
+backup-prod:
+	"$(APPCTL)" backup darman-webserver --env prod --ref "$(or $(REF),HEAD)"
+
+.PHONY: rollback-prod
+rollback-prod:
+	"$(APPCTL)" rollback darman-webserver --env prod --ref "$(or $(REF),HEAD)"
+
+RUFF ?= docker run --rm --user "$$(id -u):$$(id -g)" --mount "type=bind,source=$(CURDIR)/backend,target=/repo/backend" --workdir /repo ghcr.io/astral-sh/ruff:0.14.6
+RELEASE_ENV ?= dev
+
+.PHONY: format-backend lint-backend check-release
+format-backend:
+	$(RUFF) check --no-cache --extend-select I --fix backend
+
+lint-backend:
+	$(RUFF) check --no-cache --extend-select I backend
+
+check-release: lint-backend
+	@set -eu; \
+	export COMPOSE_PROJECT_NAME=darman-release-$$$$ POSTGRES_USER=postgres POSTGRES_PASSWORD=release_test POSTGRES_DB=postgres; \
+	trap 'docker compose -f docker-compose.local.yml --profile test down --volumes --rmi local' EXIT; \
+	$(MAKE) test SERVICE=all BACKEND_MODE=container FRONTEND_MODE=cached COMPOSE_FILE=docker-compose.local.yml
+
+.PHONY: release-dev
+release-dev:
+	"$(APPCTL)" release-dev darman-webserver --ref "$(or $(REF),HEAD)"

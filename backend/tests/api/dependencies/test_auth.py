@@ -1,5 +1,4 @@
 import pytest
-
 from api.dependencies.auth import validate_admin_api_key
 from core.errors import ServiceUnavailableAppError, UnauthorizedAppError
 

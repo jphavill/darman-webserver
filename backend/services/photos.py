@@ -1,19 +1,17 @@
-from datetime import datetime, timezone
-from dataclasses import dataclass
 import logging
-from pathlib import Path
 import re
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
 from uuid import UUID, uuid4
-
-from sqlalchemy import func, or_
-from sqlalchemy.orm import Session
 
 from core.errors import NotFoundAppError, ValidationAppError
 from core.settings import get_settings
 from core.text import collapse_whitespace
 from models import Photo
 from schemas import PhotoListResponse, PhotoRow, PhotoUpdateRequest, PhotoUploadRequest
-
+from sqlalchemy import func, or_
+from sqlalchemy.orm import Session
 
 ALLOWED_UPLOAD_EXTENSIONS = {"jpg", "jpeg", "png", "webp", "avif", "tif", "tiff", "heic"}
 EXIF_TAG_DATETIME = 306

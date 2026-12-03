@@ -1,7 +1,6 @@
 from uuid import uuid4
 
 import pytest
-
 from core.errors import NotFoundAppError, ValidationAppError
 from schemas import (
     ProjectCreateRequest,

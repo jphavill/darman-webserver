@@ -2,7 +2,6 @@ from datetime import date, datetime
 
 import pytest
 from pydantic import ValidationError
-
 from schemas import (
     PhotoUploadRequest,
     ProjectCreateRequest,

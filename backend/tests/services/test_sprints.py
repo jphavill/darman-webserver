@@ -1,10 +1,14 @@
 from datetime import date
 
 from core.errors import ValidationAppError
-
 from models import Person, SprintEntry
 from schemas import SprintCreateRequest, SprintUpdateRequest
-from services.sprints import create_sprint_entry, list_best_times, list_sprints, update_sprint_entry
+from services.sprints import (
+    create_sprint_entry,
+    list_best_times,
+    list_sprints,
+    update_sprint_entry,
+)
 
 
 def test_create_sprint_entry_with_existing_person_id(db_session):

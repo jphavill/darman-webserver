@@ -2,11 +2,17 @@ from datetime import datetime, timedelta, timezone
 from uuid import uuid4
 
 import pytest
-
 from core.errors import NotFoundAppError, ValidationAppError
 from models import Photo
 from schemas import PhotoUpdateRequest, PhotoUploadRequest
-from services.photos import ProcessedPhotoMedia, _parse_exif_datetime, delete_photo, list_photos, update_photo, upload_photo
+from services.photos import (
+    ProcessedPhotoMedia,
+    _parse_exif_datetime,
+    delete_photo,
+    list_photos,
+    update_photo,
+    upload_photo,
+)
 
 
 def _create_photo(

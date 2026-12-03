@@ -5,9 +5,8 @@ Revises: 20260319_0004
 Create Date: 2026-03-20 00:00:05
 """
 
-from alembic import op
 import sqlalchemy as sa
-
+from alembic import op
 
 revision = "20260320_0005"
 down_revision = "20260319_0004"

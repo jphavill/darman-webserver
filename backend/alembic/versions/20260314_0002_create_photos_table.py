@@ -5,10 +5,9 @@ Revises: 20260312_0001
 Create Date: 2026-03-14 00:00:02
 """
 
-from alembic import op
 import sqlalchemy as sa
+from alembic import op
 from sqlalchemy.dialects import postgresql
-
 
 revision = "20260314_0002"
 down_revision = "20260312_0001"

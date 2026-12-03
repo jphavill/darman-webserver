@@ -1,9 +1,9 @@
-from sqlalchemy.orm import Session
-
 from core.errors import AppError, NotFoundAppError, ValidationAppError
 from core.text import collapse_whitespace
 from models import Person, SprintEntry
 from schemas import SprintCreateRequest, SprintRow, SprintUpdateRequest
+from sqlalchemy.orm import Session
+
 from services.people_lookup import resolve_person_for_create, resolve_person_for_update
 
 

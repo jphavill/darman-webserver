@@ -1,6 +1,5 @@
-from pydantic import ValidationError
-
 from models import Person
+from pydantic import ValidationError
 from schemas import PersonCreateRequest
 from services.people import create_person
 

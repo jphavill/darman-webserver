@@ -1,13 +1,12 @@
+from database import get_db
 from fastapi import APIRouter, Depends, status
 from fastapi.responses import Response
-from sqlalchemy.orm import Session
-
-from api.dependencies.auth import require_admin_mutation
-from database import get_db
 from models import AdminSession
 from schemas import PeopleListQuery, PersonCreateRequest, PersonRow
 from services.people import create_person, delete_person, list_people
+from sqlalchemy.orm import Session
 
+from api.dependencies.auth import require_admin_mutation
 
 router = APIRouter(prefix="/v1/people", tags=["people"])
 

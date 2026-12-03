@@ -1,13 +1,10 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, File, Form, UploadFile, status
-from fastapi.responses import Response
-from sqlalchemy.orm import Session
-
-from api.dependencies.auth import require_admin_mutation, require_admin_session
 from core.errors import UnauthorizedAppError, ValidationAppError
 from core.settings import get_settings
 from database import get_db
+from fastapi import APIRouter, Depends, File, Form, UploadFile, status
+from fastapi.responses import Response
 from models import AdminSession
 from schemas import (
     ProjectCreateRequest,
@@ -27,12 +24,14 @@ from services.projects import (
     list_projects,
     reorder_project_images,
     reorder_projects,
-    upload_size_limit_error,
     update_project,
     update_project_image,
     upload_project_image,
+    upload_size_limit_error,
 )
+from sqlalchemy.orm import Session
 
+from api.dependencies.auth import require_admin_mutation, require_admin_session
 
 router = APIRouter(prefix="/v1/projects", tags=["projects"])
 

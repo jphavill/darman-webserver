@@ -1,4 +1,16 @@
 # AGENTS.md
+
+## Routine project commands
+
+Run `make format-backend` to apply Ruff's safe fixes. Run `./scripts/flow test` for local release checks.
+Dev and prod releases use local checks on the Mac before contacting the deployment host.
+Use `make check-release RELEASE_ENV=prod` to run the production checks locally. Stage intended files, then use
+`./scripts/flow publish -m "message"` to commit and push, or
+`./scripts/flow release-dev -m "message"` to apply Ruff fixes, test locally, push, deploy to dev, and verify in Odin.
+Use `./scripts/flow deploy-dev <ref>` for a published commit. For verification alone,
+use `./scripts/flow verify dev <ref>` or `./scripts/flow verify prod <ref>`.
+Report the single result line. On failure, read the tail of the reported log.
+
 Guidance for agentic coding tools in `darman-webserver`.
 
 ## Quick Context
@@ -116,10 +128,9 @@ alembic -c backend/alembic.ini upgrade head
 alembic -c backend/alembic.ini revision --autogenerate -m "describe change"
 ```
 
-## Lint / Format Status
-- No dedicated lint script is configured for backend or frontend.
-- No `pyproject.toml`, `.eslintrc*`, or Prettier config was found.
-- Match existing style and use tests/build as validation gates.
+## Lint and formatting
+- Use `make format-backend` to apply Ruff's safe Python fixes and sort imports.
+- `make check-release` runs Ruff and both test suites locally.
 
 ## Backend Code Style
 
@@ -160,3 +171,9 @@ alembic -c backend/alembic.ini revision --autogenerate -m "describe change"
 - Use single-test runs while iterating, then run impacted suite before finishing.
 - Backend tests are split by layer (`backend/tests/services`, `backend/tests/api/routers`).
 - Frontend tests are discovered by `src/**/*.spec.ts` (Vitest config).
+
+## Mobile development from the MacBook Air
+
+Run Make targets from the repository root. When asked to preview local edits on the phone, use `make live-dev` and keep the watcher running during iteration. When asked to deploy a published commit to development, use `make deploy-dev REF=<commit>`. Check the running revision with `make status-dev` and investigate startup failures with `make logs-dev`. The development server is darman, SSH alias `d`.
+
+Production is jasonhome, SSH alias `jh`. Use `make deploy-prod REF=<commit>` only for an explicit production release request. Preserve the repository's production test gate.

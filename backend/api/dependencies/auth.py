@@ -1,14 +1,17 @@
 import os
 import secrets
 
-from fastapi import Depends, Request
-from sqlalchemy.orm import Session
-
-from core.errors import ForbiddenAppError, ServiceUnavailableAppError, UnauthorizedAppError
+from core.errors import (
+    ForbiddenAppError,
+    ServiceUnavailableAppError,
+    UnauthorizedAppError,
+)
 from core.settings import get_settings
 from database import get_db
+from fastapi import Depends, Request
 from models import AdminSession
 from services.admin_sessions import find_active_admin_session, verify_csrf_token
+from sqlalchemy.orm import Session
 
 
 def validate_admin_api_key(api_key: str) -> None:

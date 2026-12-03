@@ -1,0 +1,7 @@
+{
+  "service": "darman-webserver",
+  "health_path": "/api/",
+  "health_response": {
+    "message": "API is running"
+  }
+}

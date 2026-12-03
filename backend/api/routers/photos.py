@@ -1,22 +1,33 @@
 import hashlib
 import os
-from pathlib import Path
 import tempfile
+from pathlib import Path
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, File, Form, UploadFile, status
-from fastapi.responses import Response
-from pydantic import ValidationError
-from sqlalchemy.orm import Session
-
-from api.dependencies.auth import require_admin_mutation, require_admin_session
 from core.errors import UnauthorizedAppError, ValidationAppError
 from core.settings import get_settings
 from database import get_db
+from fastapi import APIRouter, Depends, File, Form, UploadFile, status
+from fastapi.responses import Response
 from models import AdminSession
-from schemas import PhotoListQuery, PhotoListResponse, PhotoRow, PhotoUpdateRequest, PhotoUploadRequest
-from services.photos import delete_photo, list_photos, update_photo, upload_photo, validate_upload_size
+from pydantic import ValidationError
+from schemas import (
+    PhotoListQuery,
+    PhotoListResponse,
+    PhotoRow,
+    PhotoUpdateRequest,
+    PhotoUploadRequest,
+)
+from services.photos import (
+    delete_photo,
+    list_photos,
+    update_photo,
+    upload_photo,
+    validate_upload_size,
+)
+from sqlalchemy.orm import Session
 
+from api.dependencies.auth import require_admin_mutation, require_admin_session
 
 router = APIRouter(prefix="/v1/photos", tags=["photos"])
 

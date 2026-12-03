@@ -1,9 +1,8 @@
-from sqlalchemy.orm import Session
-
 from core.errors import NotFoundAppError, ValidationAppError
 from core.text import collapse_whitespace, normalize_name
 from models import Person
 from schemas import PersonCreateRequest, PersonRow
+from sqlalchemy.orm import Session
 
 
 def list_people(db: Session, q: str | None, limit: int) -> list[PersonRow]:

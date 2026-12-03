@@ -149,12 +149,20 @@ log "Pulling latest main"
 PRE_PULL_SHA="$(git -C "$REPO_ROOT" rev-parse HEAD)"
 run_in_dir "$REPO_ROOT" git pull --ff-only origin main
 POST_PULL_SHA="$(git -C "$REPO_ROOT" rev-parse HEAD)"
+if [[ -n ${EXPECTED_DEPLOY_SHA:-} && $EXPECTED_DEPLOY_SHA != "$POST_PULL_SHA" ]]; then
+  echo "Requested revision differs from production main" >&2
+  exit 1
+fi
 
-log "Running frontend tests in Docker"
-run_frontend_tests_with_cache
+if [[ ${LOCAL_RELEASE_TESTED_SHA:-} != "$POST_PULL_SHA" ]]; then
+  log "Checking backend lint"
+  run_in_dir "$REPO_ROOT" make lint-backend
+  log "Running frontend tests in Docker"
+  run_frontend_tests_with_cache
 
-log "Running backend tests"
-run_in_dir "$REPO_ROOT" make test SERVICE=backend COMPOSE_FILE=docker-compose.yml
+  log "Running backend tests"
+  run_in_dir "$REPO_ROOT" make test SERVICE=backend COMPOSE_FILE=docker-compose.yml
+fi
 
 log "Creating database backup"
 run_cmd mkdir -p "$BACKUP_DIR"

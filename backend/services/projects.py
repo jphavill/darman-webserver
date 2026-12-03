@@ -3,9 +3,6 @@ import io
 from pathlib import Path
 from uuid import UUID
 
-from sqlalchemy import func, or_
-from sqlalchemy.orm import Session, selectinload
-
 from core.errors import NotFoundAppError, ValidationAppError
 from core.settings import get_settings
 from core.text import collapse_whitespace
@@ -22,7 +19,8 @@ from schemas import (
     ProjectRow,
     ProjectUpdateRequest,
 )
-
+from sqlalchemy import func, or_
+from sqlalchemy.orm import Session, selectinload
 
 ALLOWED_UPLOAD_EXTENSIONS = {"jpg", "jpeg", "png", "webp", "heic"}
 MAX_IMAGES_PER_PROJECT = 12

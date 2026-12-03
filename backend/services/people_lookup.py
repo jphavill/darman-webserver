@@ -1,9 +1,8 @@
-from sqlalchemy.orm import Session
-
 from core.errors import ValidationAppError
 from core.text import collapse_whitespace, normalize_name
 from models import Person
 from schemas import SprintCreateRequest, SprintUpdateRequest
+from sqlalchemy.orm import Session
 
 
 def get_person_by_id(db: Session, person_id: int) -> Person | None:

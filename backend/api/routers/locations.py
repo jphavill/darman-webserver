@@ -1,9 +1,7 @@
-from fastapi import APIRouter, Depends
-from sqlalchemy.orm import Session
-
 from database import get_db
+from fastapi import APIRouter, Depends
 from services.sprints import list_locations
-
+from sqlalchemy.orm import Session
 
 router = APIRouter(prefix="/v1/locations", tags=["locations"])
 

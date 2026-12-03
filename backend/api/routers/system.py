@@ -1,13 +1,16 @@
-from fastapi import APIRouter, Depends, Response
-from sqlalchemy.orm import Session
-
-from api.dependencies.auth import require_admin_mutation, require_authenticated_admin_session, validate_admin_api_key
 from core.settings import get_settings
 from database import get_db
+from fastapi import APIRouter, Depends, Response
 from models import AdminSession
 from schemas import AdminFeatureFlags, AdminSessionCreateRequest, AdminSessionResponse
 from services.admin_sessions import create_admin_session, revoke_admin_session
+from sqlalchemy.orm import Session
 
+from api.dependencies.auth import (
+    require_admin_mutation,
+    require_authenticated_admin_session,
+    validate_admin_api_key,
+)
 
 router = APIRouter()
 

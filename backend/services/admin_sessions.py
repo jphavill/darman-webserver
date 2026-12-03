@@ -3,9 +3,8 @@ import secrets
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy.orm import Session
-
 from models import AdminSession
+from sqlalchemy.orm import Session
 
 
 @dataclass(frozen=True)

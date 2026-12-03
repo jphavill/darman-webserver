@@ -1,7 +1,5 @@
 from itertools import groupby
 
-from sqlalchemy.orm import Session
-
 from core.errors import ValidationAppError
 from core.text import normalize_optional_text
 from models import Person, SprintEntry
@@ -12,6 +10,7 @@ from schemas import (
     SprintComparisonResponse,
     SprintComparisonSeries,
 )
+from sqlalchemy.orm import Session
 
 
 def list_sprint_comparison(

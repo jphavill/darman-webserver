@@ -1,10 +1,7 @@
-from fastapi import APIRouter, Depends, status
-from fastapi.responses import Response
-from sqlalchemy.orm import Session
-
-from api.dependencies.auth import require_admin_mutation
 from core.errors import ValidationAppError
 from database import get_db
+from fastapi import APIRouter, Depends, status
+from fastapi.responses import Response
 from models import AdminSession
 from schemas import (
     BestTimesQuery,
@@ -25,7 +22,9 @@ from services.sprints import (
     list_sprints,
     update_sprint_entry,
 )
+from sqlalchemy.orm import Session
 
+from api.dependencies.auth import require_admin_mutation
 
 router = APIRouter(prefix="/v1/sprints", tags=["sprints"])
 

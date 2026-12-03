@@ -2,9 +2,8 @@ from datetime import date, datetime
 from typing import Literal, Optional
 from uuid import UUID
 
-from pydantic import BaseModel, Field, model_validator
-
 from core.text import collapse_whitespace
+from pydantic import BaseModel, Field, model_validator
 
 
 class SprintCreateRequest(BaseModel):

@@ -7,14 +7,12 @@ from collections.abc import Generator
 
 import psycopg2
 import pytest
+from core.rate_limit import clear_rate_limit_state
+from core.settings import get_settings
 from fastapi.testclient import TestClient
 from psycopg2 import sql
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-
-from core.rate_limit import clear_rate_limit_state
-from core.settings import get_settings
-
 
 POSTGRES_USER = os.getenv("POSTGRES_USER", "postgres")
 POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD", "postgres")
@@ -100,8 +98,8 @@ def _ensure_test_database() -> None:
 
 
 def _truncate_all_tables() -> None:
-    from database import Base
     import models  # noqa: F401
+    from database import Base
 
     table_identifiers = []
     for table in Base.metadata.sorted_tables:

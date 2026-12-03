@@ -1,7 +1,3 @@
-from fastapi import FastAPI, Request
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
-
 from api.routers.locations import router as locations_router
 from api.routers.people import router as people_router
 from api.routers.photos import router as photos_router
@@ -11,7 +7,9 @@ from api.routers.system import router as system_router
 from core.errors import AppError, TooManyRequestsAppError
 from core.rate_limit import enforce_request_limit
 from core.settings import get_settings
-
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 settings = get_settings()
 

@@ -1,11 +1,9 @@
 from datetime import date, datetime, timezone
-
 from uuid import uuid4
 
 import pytest
-from sqlalchemy.exc import IntegrityError
-
 from models import Person, Photo, Project, ProjectImage, ProjectLink, SprintEntry
+from sqlalchemy.exc import IntegrityError
 
 
 def test_model_relationships_persist(db_session):

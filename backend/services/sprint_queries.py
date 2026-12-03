@@ -1,13 +1,17 @@
 from datetime import date
 from typing import Any
 
-from sqlalchemy import and_, func, or_
-from sqlalchemy.orm import Query, Session
-
 from core.text import normalize_optional_text
 from models import Person, SprintEntry
-from schemas import TextFilterType
-from schemas import BestTimeRow, BestTimesResponse, SprintListResponse, SprintRow
+from schemas import (
+    BestTimeRow,
+    BestTimesResponse,
+    SprintListResponse,
+    SprintRow,
+    TextFilterType,
+)
+from sqlalchemy import and_, func, or_
+from sqlalchemy.orm import Query, Session
 
 
 def list_sprints(

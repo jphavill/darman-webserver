@@ -8,7 +8,6 @@ from fastapi import Request
 from core.errors import TooManyRequestsAppError
 from core.settings import get_settings
 
-
 _lock = Lock()
 _request_windows: dict[str, deque[float]] = {}
 _last_request_windows_sweep: float | None = None
